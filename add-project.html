@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Add My Project</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      .btn-rounded-submit {
+        border-radius: 20px;
+      }
+      .form-label {
+        font-weight: bold;
+      }
+      body {
+        background-color: #f0f0f0;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+      <div class="container-fluid mx-5">
+        <a
+          class="navbar-brand me-5"
+          href="about-me.html"
+        >
+          <span class="text-danger fw-bold fs-3"></span>
+          <small class="text-danger"
+            ><img
+              src="dumbways.png"
+              alt=""
+              width="49"
+              height="33"
+          /></small>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="collapse navbar-collapse"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="about-me.html"
+                >Home</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="add-project.html"
+                >My Project</a
+              >
+            </li>
+          </ul>
+
+          <button
+            class="btn btn-dark"
+            type="submit"
+          >
+            <a
+              class="nav-link text-white"
+              href="form-contact-me.html"
+              >Contact Me</a
+            >
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="d-flex justify-content-center mt-5">
+      <div
+        class="w-100 p-3"
+        style="max-width: 600px"
+      >
+        <h2 class="text-center fw-bold mb-5">ADD MY PROJECT</h2>
+
+        <form id="projectForm">
+          <div class="mb-4">
+            <label
+              for="projectName"
+              class="form-label"
+              >Project Name</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="projectName"
+              required
+            />
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6 mb-3 mb-md-0">
+              <label
+                for="startDate"
+                class="form-label"
+                >Start Date</label
+              >
+              <input
+                type="date"
+                class="form-control"
+                id="startDate"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label
+                for="endDate"
+                class="form-label"
+                >End Date</label
+              >
+              <input
+                type="date"
+                class="form-control"
+                id="endDate"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label
+              for="description"
+              class="form-label"
+              >Description</label
+            >
+            <textarea
+              class="form-control"
+              id="description"
+              rows="5"
+              required
+            ></textarea>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label d-block">Technologies</label>
+            <div class="row">
+              <div class="col-6">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    value="Node Js"
+                    id="techNode"
+                  />
+                  <label
+                    class="form-check-label"
+                    for="techNode"
+                    >Node Js</label
+                  >
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    value="React Js"
+                    id="techReact"
+                  />
+                  <label
+                    class="form-check-label"
+                    for="techReact"
+                    >React Js</label
+                  >
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    value="Next Js"
+                    id="techNext"
+                  />
+                  <label
+                    class="form-check-label"
+                    for="techNext"
+                    >Next Js</label
+                  >
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    value="TypeScript"
+                    id="techTypescript"
+                  />
+                  <label
+                    class="form-check-label"
+                    for="techTypescript"
+                    >TypeScript</label
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <label
+              for="uploadImage"
+              class="form-label"
+              >Upload Image</label
+            >
+            <div class="input-group">
+              <input
+                type="file"
+                class="form-control"
+                id="uploadImage"
+                accept="image/*"
+                required
+              />
+              <span class="input-group-text bg-light text-dark">
+                <i class="fa-solid fa-paperclip"></i>
+              </span>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end">
+            <button
+              type="button"
+              class="btn btn-dark btn-rounded-submit px-4"
+              onclick="handleProjectSubmit()"
+            >
+              submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="container mt-5">
+      <h2 class="text-center fw-bolder mb-5">MY PROJECTS</h2>
+
+      <div class="row mb-4 justify-content-center">
+        <div class="col-lg-6 col-md-8">
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Cari nama atau deskripsi proyek"
+              id="searchInput"
+              onkeyup="searchProjects()"
+            />
+            <span class="input-group-text bg-dark text-white">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div
+        class="row"
+        id="projectsContainer"
+      ></div>
+    </div>
+
+    <script src="Add-form.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
