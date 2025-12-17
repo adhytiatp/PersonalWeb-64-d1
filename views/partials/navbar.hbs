@@ -1,35 +1,60 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-5">
-  <div class='container-fluid'>
+  <div class="container-fluid">
 
-    <!-- Logo -->
-    <a class='navbar-brand' href='/'>
-      <img src='/images/dumbways.png' alt='Logo' height='40' />
+    <!-- LOGO -->
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <img src="/images/dumbways.png" alt="Logo" height="40" />
+
+      {{#unless user}}
+        <span class="fw-bold fs-5 ms-3">DumbWays</span>
+      {{/unless}}
     </a>
 
-    <!-- Toggle -->
-    <button
-      class='navbar-toggler'
-      type='button'
-      data-bs-toggle='collapse'
-      data-bs-target='#navbarNav'
-    >
-      <span class='navbar-toggler-icon'></span>
-    </button>
+    {{#if user}}
+      <!-- TOGGLER -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-    <!-- Collapse -->
-    <div class='collapse navbar-collapse' id='navbarNav'>
-      <ul class='navbar-nav me-auto ms-lg-4 gap-lg-3'>
-        <li class='nav-item'>
-          <a class='nav-link {{#if (eq active "home")}}active fw-semibold border-bottom border-dark{{/if}}' href='/'>Home</a>
-        </li>
+      <!-- MENU SETELAH LOGIN -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto ms-lg-4 gap-lg-3">
+          <li class="nav-item">
+            <a
+              class="nav-link {{#if (eq active "home")}}active fw-semibold border-bottom border-dark{{/if}}"
+              href="/"
+            >
+              Home
+            </a>
+          </li>
 
-        <li class='nav-item'>
-          <a class='nav-link {{#if (eq active "project")}}active fw-semibold border-bottom border-dark{{/if}}' href='/project'>My Project</a>
-        </li>
-      </ul>
+          <li class="nav-item">
+            <a
+              class="nav-link {{#if (eq active "project")}}active fw-semibold border-bottom border-dark{{/if}}"
+              href="/project"
+            >
+              My Project
+            </a>
+          </li>
+        </ul>
 
-      <a href='/contact-me' class='btn btn-dark rounded-pill px-4'>Contact Me</a>
-    </div>
+        <!-- USER INFO + LOGOUT -->
+        <div class="d-flex align-items-center gap-3">
+          <span class="fw-semibold">👋 {{user.name}}</span>
+
+          <form action="/logout" method="POST" class="m-0">
+            <button type="submit" class="btn btn-outline-dark rounded-pill px-4">
+              Logout
+            </button>
+          </form>
+        </div>
+      </div>
+    {{/if}}
 
   </div>
 </nav>

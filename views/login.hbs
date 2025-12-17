@@ -1,0 +1,27 @@
+<div class='container py-5' style='max-width:420px'>
+
+  <!-- LOGO BESAR -->
+  <div class='text-center mb-4'>
+    <img src='/images/dumbways.png' alt='Dumbways' width='120' />
+    <h4 class='fw-bold mt-2'></h4>
+  </div>
+
+  <h2 class='text-center mb-4'>Login</h2>
+
+  {{#if message}}
+    <div class='alert alert-{{message.type}} text-center'>
+      {{message.text}}
+    </div>
+  {{/if}}
+
+  <form method='POST' action='/login'>
+    <input class='form-control mb-3' name='email' placeholder='Email' required />
+    <input type='password' class='form-control mb-3' name='password' placeholder='Password' required />
+    <button class='btn btn-dark w-100'>Login</button>
+  </form>
+
+  <p class='mt-3 text-center'>
+    Belum punya akun?
+    <a href='/register'>Register</a>
+  </p>
+</div>
