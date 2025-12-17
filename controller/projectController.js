@@ -1,4 +1,4 @@
-const pool = require('../database');
+const pool = require('../config/database');
 const allTechnologies = ['Node.js', 'React', 'HTML', 'CSS', 'JavaScript'];
 
 // ===== List Projects =====
